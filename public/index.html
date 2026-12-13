@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WELCOME TO LEVI EMPIRE — WP Edition</title>
+  <title>WELCOME TO LEVI EMPIRE</title>
   <script src="/socket.io/socket.io.js"></script>
   <style>
     :root {
@@ -274,7 +274,7 @@
       font-weight: 700;
       color: var(--primary);
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .preview-box div {
@@ -301,11 +301,10 @@
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
     <div class="header">
       <div>
         <h1>WELCOME TO LEVI EMPIRE</h1>
-        <p>LEVI DADDY WP EDITION — Auto GC &amp; DM Control Panel</p>
+        <p>LEVI DADDY WP EDITION</p>
       </div>
       <div class="status-badges">
         <span id="statusBadge" class="badge offline">Offline</span>
@@ -314,60 +313,55 @@
       </div>
     </div>
 
-    <!-- Top Grid: Pairing & Lines Upload -->
     <div class="grid">
-      <!-- WhatsApp Connection -->
       <div class="card">
-        <h2>1. WhatsApp Pairing</h2>
+        <h2>WhatsApp Pairing</h2>
         <div class="form-group">
-          <label>WhatsApp Number (with Country Code)</label>
-          <input type="text" id="pairPhone" placeholder="e.g. 919876543210" />
+          <label>Phone Number</label>
+          <input type="text" id="pairPhone" placeholder="Enter Number" />
         </div>
         <div class="btn-group">
-          <button class="btn btn-primary" onclick="pairBot()">Get Pairing Code</button>
+          <button class="btn btn-primary" onclick="pairBot()">Pair</button>
           <button class="btn btn-danger" onclick="logoutBot()">Logout</button>
         </div>
         <div id="pairingBox" class="pairing-box"></div>
       </div>
 
-      <!-- Upload Lines -->
       <div class="card">
-        <h2>2. Message Lines (.txt)</h2>
+        <h2>Lines File (.txt)</h2>
         <div class="form-group">
-          <label>Select .txt File (1 message per line)</label>
+          <label>Select .txt File</label>
           <input type="file" id="txtFile" accept=".txt" />
         </div>
         <button class="btn btn-primary" style="width: 100%;" onclick="uploadLines()">
-          Upload &amp; Load Lines
+          Upload Lines
         </button>
         <div class="preview-box" style="margin-top: 14px;">
-          <span>Memory Status</span>
-          <div><b id="loadedCountText">0</b> lines loaded and ready.</div>
+          <span>Loaded Lines</span>
+          <div><b id="loadedCountText">0</b></div>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Grid: GC Loop & DM Loop -->
     <div class="grid">
-      <!-- GC Loop Card -->
       <div class="card">
         <h2>
-          <span>3. Group (GC) Loop</span>
+          <span>GC Loop</span>
           <span id="gcStateTag" style="font-size: 0.78rem; color: #64748b;">STOPPED</span>
         </h2>
 
         <div class="form-group">
-          <label>Group Invite Link or JID</label>
-          <input type="text" id="gcTarget" placeholder="https://chat.whatsapp.com/... or 12345@g.us" />
+          <label>Group Link or JID</label>
+          <input type="text" id="gcTarget" placeholder="Enter Target" />
         </div>
 
         <div class="form-group">
-          <label>Tag Numbers (comma or new line separated)</label>
-          <textarea id="gcTags" placeholder="919876543210, 919123456789" oninput="updateGcPreview()"></textarea>
+          <label>Tag Numbers</label>
+          <textarea id="gcTags" placeholder="Enter Number" oninput="updateGcPreview()"></textarea>
         </div>
 
         <div class="form-group">
-          <label>Target Name (After Tag &amp; Before Text)</label>
+          <label>Target Name</label>
           <div class="row-inline">
             <input type="text" id="gcTargetName" placeholder="Enter Target Name" oninput="updateGcPreview()" />
             <button class="btn btn-outline" onclick="updateGcName()">Set Name</button>
@@ -375,7 +369,7 @@
         </div>
 
         <div class="form-group">
-          <label>Delay (Seconds or ms)</label>
+          <label>Delay</label>
           <div class="row-inline">
             <input type="number" id="gcDelay" value="5" min="1" />
             <button class="btn btn-outline" onclick="updateGcDelay()">Set Delay</button>
@@ -383,30 +377,29 @@
         </div>
 
         <div class="preview-box">
-          <span>Output Format Preview</span>
-          <div id="gcPreview">@919876543210 Target Name [Line Text]</div>
+          <span>Preview</span>
+          <div id="gcPreview">@Tag Target Name Line</div>
         </div>
 
         <div class="btn-group">
-          <button class="btn btn-success" onclick="startGc()">Start GC Loop</button>
+          <button class="btn btn-success" onclick="startGc()">Start GC</button>
           <button class="btn btn-danger" onclick="stopGc()">Stop GC</button>
         </div>
       </div>
 
-      <!-- DM Loop Card -->
       <div class="card">
         <h2>
-          <span>4. Direct Message (DM) Loop</span>
+          <span>DM Loop</span>
           <span id="dmStateTag" style="font-size: 0.78rem; color: #64748b;">STOPPED</span>
         </h2>
 
         <div class="form-group">
-          <label>Target DM Numbers (comma or new line separated)</label>
-          <textarea id="dmNumbers" placeholder="919876543210, 919123456789"></textarea>
+          <label>DM Numbers</label>
+          <textarea id="dmNumbers" placeholder="Enter Number"></textarea>
         </div>
 
         <div class="form-group">
-          <label>Target Name (Before Text)</label>
+          <label>Target Name</label>
           <div class="row-inline">
             <input type="text" id="dmTargetName" placeholder="Enter Target Name" oninput="updateDmPreview()" />
             <button class="btn btn-outline" onclick="updateDmName()">Set Name</button>
@@ -414,7 +407,7 @@
         </div>
 
         <div class="form-group">
-          <label>Delay (Seconds or ms)</label>
+          <label>Delay</label>
           <div class="row-inline">
             <input type="number" id="dmDelay" value="5" min="1" />
             <button class="btn btn-outline" onclick="updateDmDelay()">Set Delay</button>
@@ -422,21 +415,20 @@
         </div>
 
         <div class="preview-box">
-          <span>Output Format Preview</span>
-          <div id="dmPreview">Target Name [Line Text]</div>
+          <span>Preview</span>
+          <div id="dmPreview">Target Name Line</div>
         </div>
 
         <div class="btn-group">
-          <button class="btn btn-success" onclick="startDm()">Start DM Loop</button>
+          <button class="btn btn-success" onclick="startDm()">Start DM</button>
           <button class="btn btn-danger" onclick="stopDm()">Stop DM</button>
         </div>
       </div>
     </div>
 
-    <!-- Live Terminal Logs -->
     <div class="card">
       <h2>
-        <span>Live Engine Terminal</span>
+        <span>Terminal</span>
         <button class="btn btn-outline" style="padding: 4px 12px; font-size: 0.78rem;" onclick="clearLogs()">Clear</button>
       </h2>
       <div id="terminal" class="terminal"></div>
@@ -465,12 +457,14 @@
       const firstNum = rawTags.split(/[\r\n,]+/)[0]?.replace(/\D/g, '');
       const tagStr = firstNum ? `@${firstNum}` : '@Tag';
       const nameStr = document.getElementById('gcTargetName').value.trim() || 'Target Name';
-      document.getElementById('gcPreview').textContent = `${tagStr} ${nameStr} [Line Text]`;
+      const sampleLine = cachedLines[0] || 'Line';
+      document.getElementById('gcPreview').textContent = `${tagStr} ${nameStr} ${sampleLine}`;
     }
 
     function updateDmPreview() {
       const nameStr = document.getElementById('dmTargetName').value.trim() || 'Target Name';
-      document.getElementById('dmPreview').textContent = `${nameStr} [Line Text]`;
+      const sampleLine = cachedLines[0] || 'Line';
+      document.getElementById('dmPreview').textContent = `${nameStr} ${sampleLine}`;
     }
 
     function pairBot() {
@@ -487,7 +481,7 @@
       const fileInput = document.getElementById('txtFile');
       const file = fileInput.files[0];
       if (!file) {
-        return appendLog('error', '[UI] Please select a .txt file first.');
+        return appendLog('error', '[UI] Select a .txt file first.');
       }
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -497,6 +491,8 @@
           .filter(Boolean);
         cachedLines = lines;
         socket.emit('upload_lines', { lines });
+        updateGcPreview();
+        updateDmPreview();
       };
       reader.readAsText(file);
     }
