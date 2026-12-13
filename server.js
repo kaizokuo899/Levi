@@ -67,7 +67,7 @@ function parseCustomDelayMs(rawDelay, fallbackMs = 5000) {
   return Math.max(MIN_CUSTOM_DELAY, ms);
 }
 
-function formatOutgoingText(tagText, targetName, lineText) {
+function formatLineMessage(tagText, targetName, lineText) {
   return [tagText, targetName, lineText]
     .map((part) => String(part || '').trim())
     .filter(Boolean)
@@ -347,14 +347,16 @@ function runGcInterval() {
         gcJob.tagNumbers
       );
 
-      // Order: @tag + Target Name + Line Text
-      const finalMsg = formatOutgoingText(tagText, gcJob.targetName, line);
+      const finalMsg = formatLineMessage(tagText, gcJob.targetName, line);
       const sent = await sendLineWithCustomGap(gcJob.groupJid, finalMsg, mentions, gcJob.delayMs);
 
       if (sent) {
         const tagInfo = details.length ? ` | ${details.join(', ')}` : '';
         const nameInfo = gcJob.targetName ? ` | Name: "${gcJob.targetName}"` : '';
-        logEvent('success', `[GC @${gcJob.delayMs}ms] Line #${currentLineNum}${nameInfo}${tagInfo}`);
+        logEvent(
+          'success',
+          `[GC @${gcJob.delayMs}ms] Line #${currentLineNum}/${savedLines.length}${nameInfo}${tagInfo}`
+        );
       }
     } finally {
       gcJob.busy = false;
@@ -382,12 +384,15 @@ function runDmInterval() {
       dmJob.lineIndex = (dmJob.lineIndex + 1) % savedLines.length;
       saveStateToDisk();
 
-      // Order: Target Name + Line Text
-      const finalMsg = formatOutgoingText('', dmJob.targetName, line);
+      const finalMsg = formatLineMessage('', dmJob.targetName, line);
       const sent = await sendLineWithCustomGap(targetJid, finalMsg, [], dmJob.delayMs);
+
       if (sent) {
         const nameInfo = dmJob.targetName ? ` | Name: "${dmJob.targetName}"` : '';
-        logEvent('success', `[DM @${dmJob.delayMs}ms] Line #${currentLineNum} -> ${jidKey(targetJid)}${nameInfo}`);
+        logEvent(
+          'success',
+          `[DM @${dmJob.delayMs}ms] Line #${currentLineNum}/${savedLines.length} -> ${jidKey(targetJid)}${nameInfo}`
+        );
       }
     } finally {
       dmJob.busy = false;
@@ -523,6 +528,8 @@ io.on('connection', (socket) => {
       return logEvent('error', '[ERROR] File is empty.');
     }
     savedLines = lines.map((l) => String(l).trim()).filter(Boolean);
+    if (gcJob) gcJob.lineIndex = 0;
+    if (dmJob) dmJob.lineIndex = 0;
     saveStateToDisk();
     broadcastState();
     logEvent('success', `[LINES] ${savedLines.length} lines loaded.`);
